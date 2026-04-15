@@ -31,9 +31,6 @@ describe('periodDetector', () => {
     const chanukah1 = getActivePeriods(new HDate(25, 9, 5784));
     expect(chanukah1.chanukahCandle).toBe(1);
 
-    const chanukah8 = getActivePeriods(new HDate(2, 10, 5784)); 
-    // Wait, let's just make sure we hit the 8th day based on month length.
-    // Kislev can be 29 or 30 days. Let's use `add`
     const d8 = new HDate(25, 9, 5784).add(7, 'd');
     expect(getActivePeriods(d8).chanukahCandle).toBe(8);
   });
@@ -49,5 +46,50 @@ describe('periodDetector', () => {
   it('detects Aseret Yemei Teshuvah', () => {
     const p = getActivePeriods(new HDate(4, 7, 5784));
     expect(p.specialPeriod).toBe('aseret_yemei_teshuvah');
+  });
+
+  it('Omer day 49 on 5 Sivan', () => {
+    const p = getActivePeriods(new HDate(5, 3, 5784));
+    expect(p.omer?.day).toBe(49);
+    expect(p.omer?.sefirah).toBe("Malchut she'b'Malchut");
+  });
+
+  it('No Omer on Shavuot (6 Sivan)', () => {
+    const p = getActivePeriods(new HDate(6, 3, 5784));
+    expect(p.omer).toBeUndefined();
+  });
+
+  it('No Omer on first day Pesach (15 Nissan)', () => {
+    const p = getActivePeriods(new HDate(15, 1, 5784));
+    expect(p.omer).toBeUndefined();
+  });
+
+  it('Omer sefirah: day 1 = Chesed sheb\'Chesed', () => {
+    const p = getActivePeriods(new HDate(16, 1, 5784));
+    expect(p.omer?.sefirahHe).toContain('חסד');
+  });
+
+  it('Omer weeks and days: day 8 = שבוע אחד ויום אחד', () => {
+    // Day 8 = 16 Nissan + 7 = 23 Nissan
+    const p = getActivePeriods(new HDate(23, 1, 5784));
+    expect(p.omer?.day).toBe(8);
+    expect(p.omer?.weeksAndDays).toBe('שבוע אחד ויום אחד');
+  });
+
+  it('Three Weeks NOT active on 16 Tammuz', () => {
+    const p = getActivePeriods(new HDate(16, 4, 5784));
+    expect(p.specialPeriod).toBeUndefined();
+  });
+
+  it('Nine Days active on 1 Av', () => {
+    const p = getActivePeriods(new HDate(1, 5, 5784));
+    expect(p.specialPeriod).toBe('nine_days');
+  });
+
+  it('Chol HaMoed Sukkot day increments correctly', () => {
+    const p1 = getActivePeriods(new HDate(16, 7, 5784), true);
+    expect(p1.cholHamoed?.dayNumber).toBe(1);
+    const p3 = getActivePeriods(new HDate(18, 7, 5784), true);
+    expect(p3.cholHamoed?.dayNumber).toBe(3);
   });
 });

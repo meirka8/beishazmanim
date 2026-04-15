@@ -1,6 +1,6 @@
 import React from 'react';
-import { ParshaInfo } from '../core/parshaService';
-import { TefillahInserts, TachanunStatus } from '../core/tefillahEngine';
+import type { ParshaInfo } from '../types';
+import type { TefillahInserts, TachanunStatus } from '../core/tefillahEngine';
 
 interface TefillahPanelProps {
   parsha: ParshaInfo | null;

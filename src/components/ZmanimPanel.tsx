@@ -1,5 +1,7 @@
 import React from 'react';
-import { ZmanimDay, ZmanEntry } from '../types';
+import { ZmanimDay } from '../types';
+import { useNextZman } from '../hooks/useNextZman';
+import { NextZman } from './NextZman';
 
 interface ZmanimPanelProps {
   zmanimDay: ZmanimDay;
@@ -9,8 +11,8 @@ interface ZmanimPanelProps {
 export const ZmanimPanel: React.FC<ZmanimPanelProps> = ({ zmanimDay, currentTime }) => {
   const formatTime = (d: Date) => d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', hour12: false });
 
-  // Separate zmanim into categories maybe, or just one list
   const entries = zmanimDay.zmanim;
+  const nextZman = useNextZman(entries, currentTime);
 
   return (
     <div className="flex flex-col h-full bg-white/5 backdrop-blur-md rounded-2xl shadow-xl border border-primary/10 overflow-hidden">
@@ -39,6 +41,11 @@ export const ZmanimPanel: React.FC<ZmanimPanelProps> = ({ zmanimDay, currentTime
           );
         })}
       </div>
+      {nextZman && (
+        <div className="px-6 pb-4">
+          <NextZman nextZman={nextZman} />
+        </div>
+      )}
       {zmanimDay.candleLighting && (
         <div className="bg-accent/10 py-4 px-6 border-t border-accent/20 flex justify-between items-center">
              <div className="text-2xl font-bold text-accent">הדלקת נרות</div>

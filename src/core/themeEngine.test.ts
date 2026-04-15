@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { getCurrentTheme } from './themeEngine';
-import { HalachicDateInfo, getHebrewDate } from './hebrewCalendar';
+import { getHebrewDate } from './hebrewCalendar';
 import { ZmanimDay } from '../types';
 import { defaultConfig } from '../config/defaultConfig';
 

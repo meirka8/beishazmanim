@@ -30,7 +30,7 @@ useTime (1s tick)
         → getTefillahInserts        ← Yaaleh V'yavo, Al HaNissim, Hallel, Mashiv HaRuach, etc.
         → shouldSayTachanun         ← tachanun status for shacharit & mincha
         → getCurrentTheme / applyTheme  ← sets data-theme on <html>
-    → Layout → Header / PeriodBanner / ZmanimPanel / TefillahPanel
+    → Layout → Header / PeriodBanner / ZmanimPanel (+ NextZman) / TefillahPanel / Footer
 ```
 
 ### Key files
@@ -60,6 +60,14 @@ Themes are CSS custom properties (`--color-background`, `--color-primary`, `--co
 - `location.timezone`: `'Asia/Jerusalem'` is treated as `inIsrael = true` for Israel-specific halacha (Chol HaMoed start, hallel, vten tal umatar).
 - `theme: 'auto'` uses `themeEngine`; `'dark'` forces shabbat theme; `'light'` forces weekday theme.
 
+### Hebcal pitfalls
+
+When matching hebcal event descriptions, use exact string matching (e.g., `d === 'Yom Kippur'`) rather than `includes()`. Hebcal generates events like "Yom Kippur Katan Kislev" (on every Erev Rosh Chodesh) and "Erev Purim" which will falsely match substring checks for "Yom Kippur" and "Purim". Similarly, `HebrewCalendar.getHolidaysOnDate()` returns "Erev Rosh Hashana" on 29 Elul — substring matching conflates erev with the actual day.
+
 ### Testing
 
 Tests use **Vitest** + **jsdom** + **@testing-library/react**. Test files sit alongside source files (`*.test.ts`). Setup file: `src/setupTests.ts`.
+
+### Design docs
+
+Full design spec and task list are in `documentation/design.md` and `documentation/tasks.md`. The implementation plan is in `documentation/implementation_plan.md`.

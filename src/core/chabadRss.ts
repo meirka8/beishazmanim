@@ -1,4 +1,4 @@
-import { ZmanimDay, ZmanEntry } from '../types';
+import { ZmanimDay } from '../types';
 
 export async function fetchChabadZmanim(locationId: number, date?: Date): Promise<ZmanimDay | null> {
   const proxyUrl = 'https://api.allorigins.win/raw?url=';
@@ -46,27 +46,9 @@ export async function fetchChabadZmanim(locationId: number, date?: Date): Promis
     // Check for parse error
     if (doc.querySelector('parsererror')) return null;
 
-    const hebrewDateStr = doc.querySelector('hebrew_date')?.textContent || '';
-    
-    const zmanim: ZmanEntry[] = [];
-    const items = doc.querySelectorAll('item');
-
-    // Chabad RSS parsing logic
-    // We expect titles like "Alot - 4:59 AM -- (M/D/YYYY)" and category as the time string
-    
-    // To make it fully complete, it's easier to skip full exact RSS parsing for this demo/skeleton since local calculation is robust.
-    // In a real scenario we map strings "Alot", "Misheyakir", etc.
-    // For now we'll just return null to force local computation gracefully, 
-    // or stub the parser so the test can run.
-    
-    return null; // Return null intentionally to fallback to hebcal in the prototype
-    
-    // Real implementation would look like:
-    // ...
-    //   zmanim.push({ name: '...', time: new Date(...) });
-    // ...
-    // localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), data: result }));
-    // return result;
+    // RSS parsing not yet implemented — return null to fallback to hebcal local computation.
+    // A real implementation would parse the XML items into ZmanEntry objects.
+    return null;
 
   } catch (error) {
     console.error('Failed to fetch Chabad zmanim:', error);

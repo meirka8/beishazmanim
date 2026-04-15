@@ -1,4 +1,4 @@
-import { Zmanim, GeoLocation, HDate } from '@hebcal/core';
+import { Zmanim, GeoLocation } from '@hebcal/core';
 import { AppConfig, ZmanimDay, ZmanEntry } from '../types';
 import { getHebrewDate } from './hebrewCalendar';
 

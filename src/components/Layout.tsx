@@ -4,6 +4,7 @@ import { useInfoscreenData } from '../hooks/useInfoscreenData';
 import { defaultConfig } from '../config/defaultConfig';
 
 import { Header } from './Header';
+import { Footer } from './Footer';
 import { PeriodBanner } from './PeriodBanner';
 import { ZmanimPanel } from './ZmanimPanel';
 import { TefillahPanel } from './TefillahPanel';
@@ -35,7 +36,7 @@ export const Layout: React.FC = () => {
       <PeriodBanner periods={periods} />
 
       {/* Header */}
-      <Header locationName={defaultConfig.location.nameHe || defaultConfig.location.name} hebrewDate={hdateInfo.hdate.render('he-x-NoNikud')} />
+      <Header locationName={defaultConfig.location.name} hebrewDate={hdateInfo.hdate.render('he-x-NoNikud')} />
 
       {/* Content Area */}
       <main className="flex-1 p-8 grid grid-cols-12 gap-8 h-[calc(100vh-140px)]">
@@ -60,6 +61,10 @@ export const Layout: React.FC = () => {
 
       </main>
 
+      <Footer
+        specialShabbat={parsha?.specialShabbatHe}
+        shabbatEnd={zmanimDay.shabbatEnd}
+      />
     </div>
   );
 };

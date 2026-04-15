@@ -1,5 +1,5 @@
 import { ThemeMode, ZmanimDay, AppConfig } from '../types';
-import { HalachicDateInfo } from './hebrewCalendar';
+import type { HalachicDateInfo } from './hebrewCalendar';
 import { flags } from '@hebcal/core';
 
 export function getCurrentTheme(
@@ -12,8 +12,6 @@ export function getCurrentTheme(
       return config.theme === 'dark' ? 'shabbat' : 'weekday';
   }
 
-  // Determine if it's currently a holiday/shabbat
-  const isShabbat = hdateInfo.dayOfWeek === 6;
   const isYomTov = hdateInfo.holidays.some(e => e.getFlags() & flags.CHAG);
   
   // Is it Erev Shabbat/YT after candle lighting?

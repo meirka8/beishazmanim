@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { getParsha } from './parshaService';
-import { HDate } from '@hebcal/core';
 
 describe('parshaService', () => {
   it('returns a double parsha', () => {
