@@ -1,5 +1,31 @@
 @import "tailwindcss";
 
+@property --color-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #FAF7F2;
+}
+@property --color-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2C1810;
+}
+@property --color-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #B8860B;
+}
+@property --color-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6B5B4E;
+}
+@property --color-highlight {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7B2D3B;
+}
+
 @theme {
   --color-primary: var(--color-primary);
   --color-secondary: var(--color-secondary);
@@ -42,10 +68,49 @@
     --color-highlight: #7B2D3B;
   }
 
+  :root {
+    transition:
+      --color-background 30s ease,
+      --color-primary 30s ease,
+      --color-accent 30s ease,
+      --color-secondary 30s ease,
+      --color-highlight 30s ease;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-primary);
     margin: 0;
     font-family: "Rubik", "Frank Ruhl Libre", "Noto Serif Hebrew", serif;
+  }
+}
+
+@keyframes candle-flicker {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  25% { opacity: 0.88; transform: translateY(-0.5px); }
+  50% { opacity: 0.92; transform: translateY(0.3px); }
+  75% { opacity: 0.85; transform: translateY(-0.3px); }
+}
+
+@keyframes next-zman-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes bg-texture-drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 200px 200px; }
+}
+
+.candle-flame {
+  animation: candle-flicker 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candle-flame {
+    animation: none;
+  }
+  :root {
+    transition: none;
   }
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { ParshaInfo } from '../types';
 import type { TefillahInserts, TachanunStatus } from '../core/tefillahEngine';
+import { TorahFinials } from './decorative';
 
 interface TefillahPanelProps {
   parsha: ParshaInfo | null;
@@ -18,10 +19,12 @@ export const TefillahPanel: React.FC<TefillahPanelProps> = ({
       {/* Parsha & Special Shabbat info */}
       <div className="bg-white/5 backdrop-blur-md rounded-2xl shadow-xl border border-primary/10 p-6">
          <h2 className="text-3xl font-bold text-primary mb-6 border-b border-primary/10 pb-3">פרשת השבוע</h2>
-         <div className="flex flex-col items-center justify-center gap-4 py-4">
+         <div className="flex items-center justify-center gap-4 py-4">
+            <TorahFinials side="right" className="text-accent" />
             <div className="text-5xl font-extrabold text-accent drop-shadow-sm">
                {parsha?.nameHe || 'אין פרשה'}
             </div>
+            <TorahFinials side="left" className="text-accent" />
             {parsha?.specialShabbatHe && (
                <div className="text-3xl font-bold text-secondary bg-primary/5 px-6 py-2 rounded-full mt-2">
                  {parsha.specialShabbatHe}

@@ -8,6 +8,7 @@ import { Footer } from './Footer';
 import { PeriodBanner } from './PeriodBanner';
 import { ZmanimPanel } from './ZmanimPanel';
 import { TefillahPanel } from './TefillahPanel';
+import { BackgroundTexture, SeasonalAccent, getSeasonFromPeriods } from './decorative';
 
 export const Layout: React.FC = () => {
   const currentTime = useTime(1000); // update every second
@@ -30,8 +31,9 @@ export const Layout: React.FC = () => {
   }
 
   return (
-    <div className="min-h-[1080px] min-w-[1920px] w-screen h-screen overflow-hidden flex flex-col font-sans transition-colors duration-1000 bg-background text-primary" dir="rtl">
-      
+    <div className="min-h-[1080px] min-w-[1920px] w-screen h-screen overflow-hidden flex flex-col font-sans transition-colors duration-1000 bg-background text-primary relative" dir="rtl">
+      <BackgroundTexture />
+
       {/* Top Banner (Optional conditionally) */}
       <PeriodBanner periods={periods} />
 
@@ -65,6 +67,9 @@ export const Layout: React.FC = () => {
         specialShabbat={parsha?.specialShabbatHe}
         shabbatEnd={zmanimDay.shabbatEnd}
       />
+
+      {/* Seasonal watermark */}
+      <SeasonalAccent season={getSeasonFromPeriods(periods)} className="fixed bottom-4 left-4 w-24 h-24" />
     </div>
   );
 };

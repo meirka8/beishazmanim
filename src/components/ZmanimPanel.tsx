@@ -2,6 +2,16 @@ import React from 'react';
 import { ZmanimDay } from '../types';
 import { useNextZman } from '../hooks/useNextZman';
 import { NextZman } from './NextZman';
+import { SunriseIcon, SunsetIcon, StarsIcon, CandleIcon } from './decorative';
+
+function getZmanIcon(icon?: string): React.ReactNode {
+  switch (icon) {
+    case 'sunrise': return <SunriseIcon size={22} className="text-accent" />;
+    case 'sunset': return <SunsetIcon size={22} className="text-accent" />;
+    case 'stars': return <StarsIcon size={22} className="text-accent" />;
+    default: return null;
+  }
+}
 
 interface ZmanimPanelProps {
   zmanimDay: ZmanimDay;
@@ -33,7 +43,10 @@ export const ZmanimPanel: React.FC<ZmanimPanelProps> = ({ zmanimDay, currentTime
                 ${isPast ? 'opacity-40 grayscale' : 'opacity-100'}
               `}
             >
-              <div className="text-2xl font-medium text-primary">{zman.nameHe}</div>
+              <div className="flex items-center gap-2 text-2xl font-medium text-primary">
+                {getZmanIcon(zman.icon)}
+                <span>{zman.nameHe}</span>
+              </div>
               <div className={`text-3xl font-bold tabular-nums tracking-wider ${isNext ? 'text-accent' : 'text-primary'}`}>
                 {formatTime(zman.time)}
               </div>
@@ -48,7 +61,10 @@ export const ZmanimPanel: React.FC<ZmanimPanelProps> = ({ zmanimDay, currentTime
       )}
       {zmanimDay.candleLighting && (
         <div className="bg-accent/10 py-4 px-6 border-t border-accent/20 flex justify-between items-center">
-             <div className="text-2xl font-bold text-accent">הדלקת נרות</div>
+             <div className="flex items-center gap-2 text-2xl font-bold text-accent">
+               <CandleIcon count={2} className="text-accent" />
+               <span>הדלקת נרות</span>
+             </div>
              <div className="text-3xl font-extrabold text-accent">{formatTime(zmanimDay.candleLighting)}</div>
         </div>
       )}

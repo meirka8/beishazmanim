@@ -11,7 +11,7 @@ export const NextZman: React.FC<NextZmanProps> = ({ nextZman }) => {
   return (
     <div className="bg-accent/10 border border-accent/30 rounded-xl p-4 flex justify-between items-center">
       <div className="flex items-center gap-3">
-        <span className="inline-block w-3 h-3 rounded-full bg-accent animate-pulse" />
+        <span className="inline-block w-3 h-3 rounded-full bg-accent" style={{ animation: 'next-zman-pulse 4s ease-in-out infinite' }} />
         <span className="text-2xl font-bold text-primary">{nextZman.zman.nameHe}</span>
       </div>
       <div className="text-2xl font-bold text-accent tabular-nums">
