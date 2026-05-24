@@ -1,0 +1,23 @@
+{
+  "interaction": {
+    "id": "4c9609a6-3963-44c7-a2d4-834763bdfd8e",
+    "conversation_id": "agent-session-default",
+    "parent_id": null,
+    "timestamp": "2026-05-24T12:40:36Z",
+    "author": "agent",
+    "user_prompt": "Iterate on UI appearance to match the \"Sanctuary Hearth\" visual design document",
+    "model_name": "agent",
+    "model_cot": "Applied the visual_design.md spec across all components. Key changes:\n\n1. **CSS (index.css)**: Expanded from 5 to 8 custom properties — added surface-dim, surface-container, outline to support tonal layers. Updated weekday colors to match spec (background #fff8f5, on-surface #25190f). Added surface variants for shabbat/yomtov/fast themes. Created typography utility classes: .font-display-he (Frank Ruhl Libre), .font-zmanim-num (Rubik tabular), .font-label (Inter 600), .font-body (Inter 400). Body font changed from Rubik-first to Frank Ruhl Libre-first.\n\n2. **Layout**: Replaced Tailwind p-8/gap-8 with viewport-relative spacing (5vw padding, 3vw gap) per the design spec. Removed font-sans class (now inherited from body).\n\n3. **Header**: Replaced drop-shadow, gradient background with 1px brass bottom border. Used font-display-he for Hebrew, font-body for civil date. Sized per typography scale (48px headline, 18px body).\n\n4. **Footer**: Replaced bg-primary/5 with bg-surface-dim/30. Used font-zmanim-num for clock (56px). Used font-label for attribution. 5vw horizontal padding.\n\n5. **ZmanimPanel**: Removed shadow-xl, backdrop-blur-md, rounded-2xl. Now uses 1px brass border, rounded-sm, bg-surface-container/30 (tonal layer). Alternating rows at 2% primary opacity. Current zman gets brass border instead of scale transform + shadow. Numbers use font-zmanim-num at 42px. Names use font-display-he at 28px.\n\n6. **TefillahPanel**: Same shadow/blur removal. Parsha name sized to 72px (headline-lg from spec). Insert badges use 1px brass borders, no shadow. Tachanun status uses olive/terracotta colors in label-caps chips. Special shabbat uses border chip instead of rounded-full bg.\n\n7. **PeriodBanner**: Removed animate-pulse, emoji decorators. Uses brass border, surface-container tint, font-display-he.\n\n8. **NextZman**: Matched panel styling — 1px brass border, rounded-sm, font-zmanim-num for countdown.\n\nContext Summary:\nFiles modified: src/index.css, src/components/Layout.tsx, src/components/Header.tsx, src/components/Footer.tsx, src/components/ZmanimPanel.tsx, src/components/TefillahPanel.tsx, src/components/PeriodBanner.tsx, src/components/NextZman.tsx",
+    "model_response": "All 8 files updated. TypeScript compiles clean, 124/124 tests pass. The visual language now matches the \"Sanctuary Hearth\" spec: no shadows, tonal layers, brass dividers, Frank Ruhl Libre for Hebrew display, Rubik tabular for numbers, Inter for labels, viewport-relative spacing.",
+    "source_request_id": null
+  },
+  "context_items": [],
+  "tool_executions": [],
+  "artifact_links": [
+    {
+      "interaction_id": "4c9609a6-3963-44c7-a2d4-834763bdfd8e",
+      "git_commit_hash": "8cf3f0cf537d20579cd55edfb7cd7e678892f6dd",
+      "link_type": "generated"
+    }
+  ]
+}
