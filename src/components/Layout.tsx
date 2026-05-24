@@ -11,41 +11,44 @@ import { TefillahPanel } from './TefillahPanel';
 import { BackgroundTexture, SeasonalAccent, getSeasonFromPeriods } from './decorative';
 
 export const Layout: React.FC = () => {
-  const currentTime = useTime(1000); // update every second
-  const { 
-    zmanimDay, 
-    hdateInfo, 
-    parsha, 
-    inserts, 
-    tachanunShacharit, 
-    tachanunMincha, 
-    periods 
+  const currentTime = useTime(1000);
+  const {
+    zmanimDay,
+    hdateInfo,
+    parsha,
+    inserts,
+    tachanunShacharit,
+    tachanunMincha,
+    periods
   } = useInfoscreenData(currentTime, defaultConfig);
 
   if (!zmanimDay || !hdateInfo) {
     return (
-      <div className="min-h-screen bg-background flex text-primary items-center justify-center text-4xl">
+      <div className="min-h-screen bg-background flex text-primary items-center justify-center font-display-he" style={{ fontSize: '48px' }}>
          טוען נתונים...
       </div>
     );
   }
 
   return (
-    <div className="min-h-[1080px] min-w-[1920px] w-screen h-screen overflow-hidden flex flex-col font-sans transition-colors duration-1000 bg-background text-primary relative" dir="rtl">
+    <div
+      className="min-h-[1080px] min-w-[1920px] w-screen h-screen overflow-hidden flex flex-col bg-background text-primary relative"
+      dir="rtl"
+    >
       <BackgroundTexture />
 
-      {/* Top Banner (Optional conditionally) */}
       <PeriodBanner periods={periods} />
 
-      {/* Header */}
       <Header locationName={defaultConfig.location.name} hebrewDate={hdateInfo.hdate.render('he-x-NoNikud')} />
 
-      {/* Content Area */}
-      <main className="flex-1 p-8 grid grid-cols-12 gap-8 h-[calc(100vh-140px)]">
-         
-         {/* Right Side: Tefillah Notes & Info */}
-         <div className="col-span-7 h-full">
-            <TefillahPanel 
+      {/* Content — editorial two-column layout */}
+      <main
+        className="flex-1 grid grid-cols-12 overflow-hidden"
+        style={{ padding: '0 5vw', gap: '3vw' }}
+      >
+         {/* Right: Narrative column (55%) */}
+         <div className="col-span-7 h-full py-4 overflow-hidden">
+            <TefillahPanel
                 parsha={parsha}
                 inserts={inserts}
                 tachanunShacharit={tachanunShacharit}
@@ -53,14 +56,13 @@ export const Layout: React.FC = () => {
             />
          </div>
 
-         {/* Left Side: Zmanim display */}
-         <div className="col-span-5 h-full">
-            <ZmanimPanel 
-                zmanimDay={zmanimDay} 
-                currentTime={currentTime} 
+         {/* Left: Data column (45%) */}
+         <div className="col-span-5 h-full py-4 overflow-hidden">
+            <ZmanimPanel
+                zmanimDay={zmanimDay}
+                currentTime={currentTime}
             />
          </div>
-
       </main>
 
       <Footer
@@ -68,7 +70,6 @@ export const Layout: React.FC = () => {
         shabbatEnd={zmanimDay.shabbatEnd}
       />
 
-      {/* Seasonal watermark */}
       <SeasonalAccent season={getSeasonFromPeriods(periods)} className="fixed bottom-4 left-4 w-24 h-24" />
     </div>
   );

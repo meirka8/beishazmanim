@@ -3,12 +3,12 @@
 @property --color-background {
   syntax: "<color>";
   inherits: true;
-  initial-value: #FAF7F2;
+  initial-value: #fff8f5;
 }
 @property --color-primary {
   syntax: "<color>";
   inherits: true;
-  initial-value: #2C1810;
+  initial-value: #25190f;
 }
 @property --color-accent {
   syntax: "<color>";
@@ -18,12 +18,27 @@
 @property --color-secondary {
   syntax: "<color>";
   inherits: true;
-  initial-value: #6B5B4E;
+  initial-value: #504440;
 }
 @property --color-highlight {
   syntax: "<color>";
   inherits: true;
   initial-value: #7B2D3B;
+}
+@property --color-surface-dim {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ecd6c6;
+}
+@property --color-surface-container {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffeadb;
+}
+@property --color-outline {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #827470;
 }
 
 @theme {
@@ -32,16 +47,23 @@
   --color-accent: var(--color-accent);
   --color-background: var(--color-background);
   --color-highlight: var(--color-highlight);
+  --color-surface-dim: var(--color-surface-dim);
+  --color-surface-container: var(--color-surface-container);
+  --color-outline: var(--color-outline);
+  --color-olive: #556B2F;
 }
 
 @layer base {
   :root {
-    /* Default: Weekday (Light theme) */
-    --color-background: #FAF7F2;
-    --color-primary: #2C1810;
+    /* Weekday — Sanctuary Hearth light palette */
+    --color-background: #fff8f5;
+    --color-primary: #25190f;
     --color-accent: #B8860B;
-    --color-secondary: #6B5B4E;
+    --color-secondary: #504440;
     --color-highlight: #7B2D3B;
+    --color-surface-dim: #ecd6c6;
+    --color-surface-container: #ffeadb;
+    --color-outline: #827470;
   }
 
   [data-theme="shabbat"] {
@@ -50,6 +72,9 @@
     --color-accent: #D4AF37;
     --color-secondary: #8B9DC3;
     --color-highlight: #F5F0E8;
+    --color-surface-dim: #142040;
+    --color-surface-container: #1a2a4a;
+    --color-outline: #5a6a8a;
   }
 
   [data-theme="yomtov"] {
@@ -58,14 +83,20 @@
     --color-accent: #D4AF37;
     --color-secondary: #8B9DC3;
     --color-highlight: #F5F0E8;
+    --color-surface-dim: #142040;
+    --color-surface-container: #1a2a4a;
+    --color-outline: #5a6a8a;
   }
 
   [data-theme="fast"] {
     --color-background: #EDEBE8;
-    --color-primary: #2C1810;
+    --color-primary: #25190f;
     --color-accent: #5C2626;
-    --color-secondary: #6B5B4E;
+    --color-secondary: #504440;
     --color-highlight: #7B2D3B;
+    --color-surface-dim: #d8d4d0;
+    --color-surface-container: #e2dfdb;
+    --color-outline: #827470;
   }
 
   :root {
@@ -74,15 +105,42 @@
       --color-primary 30s ease,
       --color-accent 30s ease,
       --color-secondary 30s ease,
-      --color-highlight 30s ease;
+      --color-highlight 30s ease,
+      --color-surface-dim 30s ease,
+      --color-surface-container 30s ease,
+      --color-outline 30s ease;
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-primary);
     margin: 0;
-    font-family: "Rubik", "Frank Ruhl Libre", "Noto Serif Hebrew", serif;
+    font-family: "Frank Ruhl Libre", "Noto Serif Hebrew", serif;
   }
+}
+
+/* Typography utility classes matching the design spec */
+.font-display-he {
+  font-family: "Frank Ruhl Libre", serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.font-zmanim-num {
+  font-family: "Rubik", sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+.font-label {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.font-body {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
 }
 
 @keyframes candle-flicker {

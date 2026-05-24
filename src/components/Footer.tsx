@@ -17,9 +17,12 @@ export const Footer: React.FC<FooterProps> = ({ specialShabbat, shabbatEnd }) =>
     d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', hour12: false });
 
   return (
-    <footer className="flex justify-between items-center px-8 py-4 bg-primary/5 border-t border-primary/10">
-      <div className="flex items-center gap-6">
-        <div className="text-5xl font-extrabold tabular-nums tracking-wider text-primary">
+    <footer
+      className="flex justify-between items-center border-t border-accent/30 bg-surface-dim/30"
+      style={{ padding: '1rem 5vw' }}
+    >
+      <div className="flex items-center">
+        <div className="font-zmanim-num text-primary" style={{ fontSize: '56px', lineHeight: '56px' }}>
           {hours}
           <span
             className="inline-block transition-opacity duration-500"
@@ -33,16 +36,18 @@ export const Footer: React.FC<FooterProps> = ({ specialShabbat, shabbatEnd }) =>
 
       <div className="flex items-center gap-8">
         {specialShabbat && (
-          <div className="text-2xl font-bold text-accent">{specialShabbat}</div>
+          <div className="font-display-he text-accent" style={{ fontSize: '28px' }}>
+            {specialShabbat}
+          </div>
         )}
         {shabbatEnd && (
-          <div className="text-2xl font-bold text-secondary">
-            צאת שבת: <span className="text-primary">{formatTime(shabbatEnd)}</span>
+          <div className="font-body text-secondary" style={{ fontSize: '28px' }}>
+            צאת שבת: <span className="font-zmanim-num text-primary">{formatTime(shabbatEnd)}</span>
           </div>
         )}
       </div>
 
-      <div className="text-sm opacity-50">
+      <div className="font-label text-outline" style={{ fontSize: '14px' }}>
         Powered by Hebcal.com
       </div>
     </footer>

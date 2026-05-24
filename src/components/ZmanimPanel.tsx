@@ -25,53 +25,80 @@ export const ZmanimPanel: React.FC<ZmanimPanelProps> = ({ zmanimDay, currentTime
   const nextZman = useNextZman(entries, currentTime);
 
   return (
-    <div className="flex flex-col h-full bg-white/5 backdrop-blur-md rounded-2xl shadow-xl border border-primary/10 overflow-hidden">
-      <div className="bg-primary/10 py-4 px-6 border-b border-primary/10">
-        <h2 className="text-3xl font-bold text-primary text-center tracking-wide">זמני היום</h2>
+    <div className="flex flex-col h-full border border-accent/30 rounded-sm overflow-hidden bg-surface-container/30">
+      {/* Panel header */}
+      <div className="border-b border-accent/30" style={{ padding: '1.25rem 2rem' }}>
+        <h2 className="font-display-he text-primary text-center" style={{ fontSize: '36px', lineHeight: '42px' }}>
+          זמני היום
+        </h2>
       </div>
-      <div className="flex-1 p-6 flex flex-col gap-3 justify-center">
+
+      {/* Zmanim rows */}
+      <div className="flex-1 flex flex-col justify-center" style={{ padding: '1rem 2rem', gap: '2px' }}>
         {entries.map((zman, idx) => {
           const isPast = currentTime > zman.time;
-          // Determine if it's the *next* zman
-          const isNext = !isPast && (idx === 0 || currentTime > entries[idx-1].time);
-          
+          const isNext = !isPast && (idx === 0 || currentTime > entries[idx - 1].time);
+          const isAlternate = idx % 2 === 1;
+
           return (
-            <div 
-              key={idx} 
-              className={`flex justify-between items-center py-3 px-4 rounded-xl transition-all duration-500
-                ${isNext ? 'bg-accent/20 border border-accent/40 scale-[1.02] shadow-md' : 'bg-primary/5'}
-                ${isPast ? 'opacity-40 grayscale' : 'opacity-100'}
+            <div
+              key={idx}
+              className={`flex justify-between items-center rounded-sm transition-all duration-500
+                ${isNext ? 'border border-accent/60 bg-accent/10' : isAlternate ? 'bg-primary/[0.02]' : ''}
+                ${isPast ? 'opacity-40' : 'opacity-100'}
               `}
+              style={{ padding: '0.75rem 1rem' }}
             >
-              <div className="flex items-center gap-2 text-2xl font-medium text-primary">
+              <div className="flex items-center gap-2">
                 {getZmanIcon(zman.icon)}
-                <span>{zman.nameHe}</span>
+                <span className="font-display-he text-primary" style={{ fontSize: '28px', lineHeight: '36px' }}>
+                  {zman.nameHe}
+                </span>
               </div>
-              <div className={`text-3xl font-bold tabular-nums tracking-wider ${isNext ? 'text-accent' : 'text-primary'}`}>
+              <div
+                className={`font-zmanim-num ${isNext ? 'text-accent' : 'text-primary'}`}
+                style={{ fontSize: '42px', lineHeight: '42px' }}
+              >
                 {formatTime(zman.time)}
               </div>
             </div>
           );
         })}
       </div>
+
+      {/* Next zman countdown */}
       {nextZman && (
-        <div className="px-6 pb-4">
+        <div style={{ padding: '0 2rem 1rem' }}>
           <NextZman nextZman={nextZman} />
         </div>
       )}
+
+      {/* Candle lighting */}
       {zmanimDay.candleLighting && (
-        <div className="bg-accent/10 py-4 px-6 border-t border-accent/20 flex justify-between items-center">
-             <div className="flex items-center gap-2 text-2xl font-bold text-accent">
-               <CandleIcon count={2} className="text-accent" />
-               <span>הדלקת נרות</span>
-             </div>
-             <div className="text-3xl font-extrabold text-accent">{formatTime(zmanimDay.candleLighting)}</div>
+        <div
+          className="border-t border-accent/30 flex justify-between items-center bg-accent/[0.08]"
+          style={{ padding: '1rem 2rem' }}
+        >
+          <div className="flex items-center gap-2">
+            <CandleIcon count={2} className="text-accent" />
+            <span className="font-display-he text-accent" style={{ fontSize: '28px' }}>הדלקת נרות</span>
+          </div>
+          <div className="font-zmanim-num text-accent" style={{ fontSize: '42px', lineHeight: '42px' }}>
+            {formatTime(zmanimDay.candleLighting)}
+          </div>
         </div>
       )}
+
+      {/* Shabbat end */}
       {zmanimDay.shabbatEnd && (
-        <div className="bg-primary/10 py-4 px-6 border-t border-primary/20 flex justify-between items-center">
-             <div className="text-2xl font-bold text-primary">צאת השבת</div>
-             <div className="text-3xl font-extrabold text-primary">{formatTime(zmanimDay.shabbatEnd)}</div>
+        <div
+          className="border-t border-accent/30 flex justify-between items-center"
+          style={{ padding: '1rem 2rem' }}
+        >
+          <span className="font-display-he text-primary" style={{ fontSize: '28px' }}>צאת השבת</span>
+          <div className="font-zmanim-num text-primary" style={{ fontSize: '42px', lineHeight: '42px' }}>
+            {formatTime(zmanimDay.shabbatEnd)}
+          </div>
         </div>
       )}
     </div>

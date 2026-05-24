@@ -9,12 +9,20 @@ export const NextZman: React.FC<NextZmanProps> = ({ nextZman }) => {
   if (!nextZman) return null;
 
   return (
-    <div className="bg-accent/10 border border-accent/30 rounded-xl p-4 flex justify-between items-center">
+    <div
+      className="border border-accent/40 rounded-sm flex justify-between items-center bg-accent/[0.06]"
+      style={{ padding: '0.75rem 1rem' }}
+    >
       <div className="flex items-center gap-3">
-        <span className="inline-block w-3 h-3 rounded-full bg-accent" style={{ animation: 'next-zman-pulse 4s ease-in-out infinite' }} />
-        <span className="text-2xl font-bold text-primary">{nextZman.zman.nameHe}</span>
+        <span
+          className="inline-block w-3 h-3 rounded-full bg-accent"
+          style={{ animation: 'next-zman-pulse 4s ease-in-out infinite' }}
+        />
+        <span className="font-display-he text-primary" style={{ fontSize: '24px' }}>
+          {nextZman.zman.nameHe}
+        </span>
       </div>
-      <div className="text-2xl font-bold text-accent tabular-nums">
+      <div className="font-zmanim-num text-accent" style={{ fontSize: '28px' }}>
         {nextZman.remainingFormatted}
       </div>
     </div>

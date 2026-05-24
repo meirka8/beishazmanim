@@ -10,64 +10,88 @@ interface TefillahPanelProps {
   tachanunMincha: TachanunStatus | null;
 }
 
-export const TefillahPanel: React.FC<TefillahPanelProps> = ({ 
-  parsha, inserts, tachanunShacharit, tachanunMincha 
+export const TefillahPanel: React.FC<TefillahPanelProps> = ({
+  parsha, inserts, tachanunShacharit, tachanunMincha
 }) => {
   return (
-    <div className="flex flex-col h-full gap-6">
-      
-      {/* Parsha & Special Shabbat info */}
-      <div className="bg-white/5 backdrop-blur-md rounded-2xl shadow-xl border border-primary/10 p-6">
-         <h2 className="text-3xl font-bold text-primary mb-6 border-b border-primary/10 pb-3">פרשת השבוע</h2>
-         <div className="flex items-center justify-center gap-4 py-4">
-            <TorahFinials side="right" className="text-accent" />
-            <div className="text-5xl font-extrabold text-accent drop-shadow-sm">
-               {parsha?.nameHe || 'אין פרשה'}
-            </div>
-            <TorahFinials side="left" className="text-accent" />
-            {parsha?.specialShabbatHe && (
-               <div className="text-3xl font-bold text-secondary bg-primary/5 px-6 py-2 rounded-full mt-2">
-                 {parsha.specialShabbatHe}
-               </div>
-            )}
-         </div>
+    <div className="flex flex-col h-full" style={{ gap: '3vh' }}>
+
+      {/* Parsha card */}
+      <div className="border border-accent/30 rounded-sm bg-surface-container/30" style={{ padding: '2.5rem' }}>
+        <h2
+          className="font-display-he text-primary border-b border-accent/30"
+          style={{ fontSize: '36px', lineHeight: '42px', paddingBottom: '0.75rem', marginBottom: '1.5rem' }}
+        >
+          פרשת השבוע
+        </h2>
+        <div className="flex items-center justify-center gap-6" style={{ padding: '1rem 0' }}>
+          <TorahFinials side="right" className="text-accent" />
+          <div className="font-display-he text-accent" style={{ fontSize: '72px', lineHeight: '84px' }}>
+            {parsha?.nameHe || 'אין פרשה'}
+          </div>
+          <TorahFinials side="left" className="text-accent" />
+        </div>
+        {parsha?.specialShabbatHe && (
+          <div className="text-center" style={{ marginTop: '0.75rem' }}>
+            <span
+              className="font-display-he text-secondary border border-outline/30 rounded-sm inline-block"
+              style={{ fontSize: '28px', padding: '0.25rem 1.5rem' }}
+            >
+              {parsha.specialShabbatHe}
+            </span>
+          </div>
+        )}
       </div>
 
-      {/* Tefillah Inserts info */}
-      <div className="bg-white/5 backdrop-blur-md rounded-2xl shadow-xl border border-primary/10 p-6 flex-1 flex flex-col">
-         <h2 className="text-3xl font-bold text-primary mb-6 border-b border-primary/10 pb-3">הוספות בתפילה</h2>
-         
-         <div className="grid grid-cols-2 gap-4 flex-1">
-            {inserts?.yaalehVyavo && <InsertBadge text="יעלה ויבוא" />}
-            {inserts?.alHanissim && <InsertBadge text="על הניסים" />}
-            {inserts?.hallel === 'full' && <InsertBadge text="הלל שלם" />}
-            {inserts?.hallel === 'half' && <InsertBadge text="חצי הלל" />}
-            {inserts?.mashivHaruach && <InsertBadge text="משיב הרוח" />}
-            {inserts?.vtenTalUmatar && <InsertBadge text="ותן טל ומטר" />}
-            {inserts?.aneinu && <InsertBadge text="עננו" />}
-         </div>
+      {/* Tefillah inserts card */}
+      <div className="border border-accent/30 rounded-sm bg-surface-container/30 flex-1 flex flex-col" style={{ padding: '2.5rem' }}>
+        <h2
+          className="font-display-he text-primary border-b border-accent/30"
+          style={{ fontSize: '36px', lineHeight: '42px', paddingBottom: '0.75rem', marginBottom: '1.5rem' }}
+        >
+          הוספות בתפילה
+        </h2>
 
-         <div className="mt-6 pt-6 border-t border-primary/10 flex flex-col gap-4">
-             <div className="flex justify-between items-center text-2xl font-bold bg-primary/5 p-4 rounded-xl">
-                 <span>תחנון (שחרית)</span>
-                 <span className={tachanunShacharit?.say ? 'text-green-700' : 'text-highlight'}>
-                     {tachanunShacharit?.say ? 'אומרים' : `אין אומרים (${tachanunShacharit?.reason})`}
-                 </span>
-             </div>
-             <div className="flex justify-between items-center text-2xl font-bold bg-primary/5 p-4 rounded-xl">
-                 <span>תחנון (מנחה)</span>
-                 <span className={tachanunMincha?.say ? 'text-green-700' : 'text-highlight'}>
-                     {tachanunMincha?.say ? 'אומרים' : `אין אומרים (${tachanunMincha?.reason})`}
-                 </span>
-             </div>
-         </div>
+        <div className="grid grid-cols-2 flex-1" style={{ gap: '1rem' }}>
+          {inserts?.yaalehVyavo && <InsertBadge text="יעלה ויבוא" />}
+          {inserts?.alHanissim && <InsertBadge text="על הניסים" />}
+          {inserts?.hallel === 'full' && <InsertBadge text="הלל שלם" />}
+          {inserts?.hallel === 'half' && <InsertBadge text="חצי הלל" />}
+          {inserts?.mashivHaruach && <InsertBadge text="משיב הרוח" />}
+          {inserts?.vtenTalUmatar && <InsertBadge text="ותן טל ומטר" />}
+          {inserts?.aneinu && <InsertBadge text="עננו" />}
+        </div>
+
+        {/* Tachanun status */}
+        <div className="border-t border-accent/30 flex flex-col" style={{ marginTop: '1.5rem', paddingTop: '1.5rem', gap: '0.75rem' }}>
+          <TachanunRow label="תחנון (שחרית)" status={tachanunShacharit} />
+          <TachanunRow label="תחנון (מנחה)" status={tachanunMincha} />
+        </div>
       </div>
     </div>
   );
 };
 
-const InsertBadge: React.FC<{text: string}> = ({ text }) => (
-    <div className="flex items-center justify-center p-4 bg-accent/10 border border-accent/20 rounded-xl">
-        <span className="text-2xl font-bold text-accent">{text}</span>
-    </div>
+const InsertBadge: React.FC<{ text: string }> = ({ text }) => (
+  <div
+    className="flex items-center justify-center border border-accent/30 rounded-sm bg-accent/[0.06]"
+    style={{ padding: '1rem' }}
+  >
+    <span className="font-display-he text-accent" style={{ fontSize: '28px' }}>{text}</span>
+  </div>
+);
+
+const TachanunRow: React.FC<{ label: string; status: TachanunStatus | null }> = ({ label, status }) => (
+  <div
+    className="flex justify-between items-center bg-primary/[0.03] rounded-sm"
+    style={{ padding: '0.75rem 1rem', fontSize: '24px' }}
+  >
+    <span className="font-display-he text-primary">{label}</span>
+    <span
+      className={`font-label rounded-sm ${status?.say ? 'text-olive bg-olive/10' : 'text-highlight bg-highlight/10'}`}
+      style={{ fontSize: '18px', padding: '0.25rem 0.75rem' }}
+    >
+      {status?.say ? 'אומרים' : `אין אומרים (${status?.reason})`}
+    </span>
+  </div>
 );

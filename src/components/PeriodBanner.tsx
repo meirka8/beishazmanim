@@ -13,9 +13,8 @@ export const PeriodBanner: React.FC<PeriodBannerProps> = ({ periods }) => {
   if (periods.omer) {
     activeMessages.push(`ספירת העומר: ${periods.omer.day} לעומר (${periods.omer.weeksAndDays}) - ${periods.omer.sefirahHe}`);
   }
-  
+
   if (periods.cholHamoed) {
-    // In real app, localize the festival String
     activeMessages.push(`חול המועד ${periods.cholHamoed.festival === 'pesach' ? 'פסח' : 'סוכות'} - יום ${periods.cholHamoed.dayNumber}`);
   }
 
@@ -30,14 +29,16 @@ export const PeriodBanner: React.FC<PeriodBannerProps> = ({ periods }) => {
   if (activeMessages.length === 0) return null;
 
   return (
-    <div className="bg-accent/20 border-y border-accent/40 text-primary py-3 px-6 overflow-hidden relative shadow-sm">
-      <div className="flex justify-center items-center h-full">
-         {/* Simple marquee could be added here, for now flex center */}
-         <div className="flex gap-8 text-2xl font-bold animate-pulse">
-           {activeMessages.map((msg, idx) => (
-             <span key={idx}>✤ {msg} ✤</span>
-           ))}
-         </div>
+    <div
+      className="border-b border-accent/30 bg-surface-container/40 text-primary"
+      style={{ padding: '0.75rem 5vw' }}
+    >
+      <div className="flex justify-center items-center gap-8">
+        {activeMessages.map((msg, idx) => (
+          <span key={idx} className="font-display-he text-accent" style={{ fontSize: '24px' }}>
+            {msg}
+          </span>
+        ))}
       </div>
     </div>
   );
