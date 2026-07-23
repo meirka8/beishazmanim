@@ -1,0 +1,51 @@
+@import "@fontsource/heebo/400.css";
+@import "@fontsource/heebo/500.css";
+@import "@fontsource/heebo/700.css";
+@import "@fontsource/heebo/800.css";
+@import "@fontsource/assistant/400.css";
+@import "@fontsource/assistant/500.css";
+@import "@fontsource/assistant/600.css";
+@import "@fontsource/assistant/700.css";
+@import "@fontsource/frank-ruhl-libre/500.css";
+@import "@fontsource/frank-ruhl-libre/700.css";
+@import "@fontsource/frank-ruhl-libre/900.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fallback values for the very first paint, before ThemeProvider's layout effect runs. */
+:root {
+  --color-surface: #131315;
+  --color-on-surface: #e5e1e4;
+  --font-display: "Heebo", sans-serif;
+  --font-headline: "Heebo", sans-serif;
+  --font-body: "Assistant", sans-serif;
+  --font-label: "Assistant", sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
